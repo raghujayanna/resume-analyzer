@@ -1,0 +1,34 @@
+name: Deploy Backend to Render
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+      - 'render.yaml'
+      - '.github/workflows/deploy-backend.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Deploy to Render
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+        run: |
+          if [ -z "$RENDER_API_KEY" ] || [ -z "$RENDER_SERVICE_ID" ]; then
+            echo "Error: RENDER_API_KEY and RENDER_SERVICE_ID secrets are required"
+            exit 1
+          fi
+          
+          # Install Render CLI
+          curl -L https://github.com/render-oss/cli/releases/download/v2.20.0/cli_2.20.0_linux_amd64.zip -o render.zip
+          unzip render.zip
+          sudo mv cli_v2.20.0 /usr/local/bin/render
+          
+          # Trigger deploy
+          render deploys create $RENDER_SERVICE_ID --output json --confirm

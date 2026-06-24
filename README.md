@@ -1,79 +1,138 @@
-# Resume Feedback Tool
+# AI-Powered Resume Feedback Tool (MERN + Gemini AI)
 
-AI-powered Resume Feedback Tool built with the MERN stack and Gemini AI.
+An intelligent resume analyzer that extracts text from PDF resumes and provides AI-powered feedback using Google Gemini API.
 
 ## Features
 
-- Resume upload and text input
+- PDF resume upload and text extraction
 - Gemini AI-powered analysis
-- ATS score generation
-- Strengths and weaknesses detection
-- Personalized improvement suggestions
-- MongoDB storage for analysis history
+- ATS score calculation
+- Strengths and weaknesses identification
+- Actionable improvements
+- Recommended roles based on resume content
 
-## Setup
+## Tech Stack
 
-1. Install dependencies
+- **Frontend:** React + Vite + Tailwind CSS
+- **Backend:** Node.js + Express + MongoDB
+- **AI:** Google Gemini API
+- **Deployment:** Vercel (Frontend) + Render (Backend)
 
-   ```bash
-   npm install
-   ```
+## Local Setup
 
-2. Create environment files
+### Prerequisites
 
-   - `backend/.env`
-   - `frontend/.env`
+- Node.js (v18+)
+- MongoDB (local or Atlas)
+- Google Gemini API Key
 
-3. Example backend `.env`
+### Backend Setup
 
-   ```env
-   MONGO_URI=mongodb://localhost:27017/resume-feedback
-   PORT=7000
-   GEMINI_API_KEY=YOUR_GOOGLE_API_KEY
-   GEMINI_PROJECT_ID=YOUR_PROJECT_ID
-   GEMINI_LOCATION=us-central1
-   GEMINI_MODEL=gemini-1.0
-   ```
+```bash
+cd backend
+npm install
+```
 
-4. Example frontend `.env`
+Create `.env` file in `backend/`:
 
-   ```env
-   VITE_API_BASE_URL=http://localhost:7000
-   ```
+```env
+MONGO_URI=mongodb://localhost:27017/resume-feedback
+GEMINI_API_KEY=YOUR_GOOGLE_API_KEY
+GEMINI_PROJECT_ID=YOUR_PROJECT_ID
+GEMINI_LOCATION=us-central1
+GEMINI_MODEL=gemini-1.0
+PORT=7000
+```
 
-5. Run the app
+Run backend:
 
-   ```bash
-   npm run dev
-   ```
+```bash
+npm run dev
+```
 
-6. Open the client
+### Frontend Setup
 
-   Visit `http://localhost:5173`
+```bash
+cd frontend
+npm install
+```
+
+Create `.env` file in `frontend/`:
+
+```env
+VITE_API_BASE_URL=http://localhost:7000
+```
+
+Run frontend:
+
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`.
 
 ## Deployment
 
-### Backend on Render
-
-- Root Directory: `backend`
-- Build Command: `npm install`
-- Start Command: `npm start`
-- Environment Variables:
-  - `MONGO_URI`
-  - `GEMINI_API_KEY`
-  - `GEMINI_PROJECT_ID`
-  - `GEMINI_LOCATION`
-  - `GEMINI_MODEL`
-
 ### Frontend on Vercel
 
-- Root Directory: `frontend`
-- Build Command: `npm run build`
-- Output Directory: `dist`
-- Environment Variable:
-  - `VITE_API_BASE_URL` set to your Render backend URL
+**Deployed URL:** https://frontend-dun-xi-93.vercel.app
+
+The frontend is already deployed on Vercel. To redeploy:
+
+```bash
+cd frontend
+npx vercel --prod
+```
+
+### Backend on Render
+
+1. Go to [Render Dashboard](https://dashboard.render.com)
+2. Click **New Service**
+3. Select **Web Service**
+4. Connect your GitHub repository (`https://github.com/raghujayanna/resume-analyzer`)
+5. Configure:
+   - **Name:** `resume-feedback-backend`
+   - **Environment:** Node
+   - **Build Command:** `cd backend && npm install`
+   - **Start Command:** `cd backend && npm start`
+   - **Root Directory:** `/`
+6. Add environment variables:
+   - `MONGO_URI` - your MongoDB connection string
+   - `GEMINI_API_KEY` - your Google API key
+   - `GEMINI_PROJECT_ID` - your project ID
+   - `GEMINI_LOCATION` - `us-central1`
+   - `GEMINI_MODEL` - `gemini-1.0`
+7. Deploy
+
+Once backend is live, update the frontend environment variable `VITE_API_BASE_URL` on Vercel to point to your Render backend URL.
+
+## Project Structure
+
+```
+.
+├── backend/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── server.js
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── main.jsx
+│   ├── vercel.json
+│   └── package.json
+└── render.yaml
+```
 
 ## Notes
 
-- This project uses Gemini AI via Google Vertex AI REST endpoint.
-- Ensure the frontend can reach the Render backend URL.
+- This project uses Gemini AI via Google Generative Language API REST endpoint.
+- Ensure MongoDB is accessible from your deployment environment.
+- Verify CORS settings in the backend for frontend domain access.
+
+## License
+
+MIT
